@@ -222,6 +222,15 @@ platform_do_upgrade() {
 		fw_setenv upgrade_available 1
 		nand_do_upgrade "$1"
 		;;
+	fortinet,fap-431f)
+		# U-Boot loads the kernel from the slot named in 0:bootconfig;
+		# OpenWrt always lives in the first one.
+		bootconfig_rw_index "0:bootconfig" rootfs 0
+		bootconfig_rw_index "0:bootconfig1" rootfs 0
+		CI_UBIPART="rootfs"
+		remove_oem_ubi_volume ubi_rootfs
+		nand_do_upgrade "$1"
+		;;
 	linksys,homewrk)
 		CI_UBIPART="rootfs"
 		remove_oem_ubi_volume ubi_rootfs

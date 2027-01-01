@@ -200,6 +200,20 @@ define Device/edimax_cax1800
 endef
 TARGET_DEVICES += edimax_cax1800
 
+define Device/fortinet_fap-431f
+	$(call Device/FitImage)
+	$(call Device/UbiFit)
+	DEVICE_VENDOR := Fortinet
+	DEVICE_MODEL := FAP-431F
+	BLOCKSIZE := 128k
+	PAGESIZE := 2048
+	DEVICE_DTS_CONFIG := config@hk07
+	SOC := ipq8072
+	DEVICE_PACKAGES := ipq-wifi-fortinet_fap-431f kmod-ath10k-ct-smallbuffers \
+		ath10k-firmware-qca9887-ct
+endef
+TARGET_DEVICES += fortinet_fap-431f
+
 define Device/linksys_homewrk
 	$(call Device/FitImage)
 	$(call Device/UbiFit)
